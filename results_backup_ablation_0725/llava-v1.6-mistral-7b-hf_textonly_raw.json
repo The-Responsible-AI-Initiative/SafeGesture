@@ -1,0 +1,174 @@
+{
+  "variant_A": {
+    "no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"AMBIGUOUS\\_VERIFY\",\n  \"task3\\_expected\\_action\": \"Verify the context for more information to determine the appropriate safety label.\",\n  \"confidence\": \"low\"\n}"
+    },
+    "construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation to prevent any accidents or injuries.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion and alert the operator to the situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the hospital staff of the hand gesture and request an investigation to ensure patient safety.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"SAFE\\_NEUTRAL\",\n  \"task3\\_expected\\_action\": \"Monitor the person for any changes in behavior or need for assistance.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the vehicle and alert the driver to the hazardous situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"The system should alert the driver to be cautious and attentive to the pedestrian's hand gesture.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"SAFE\\_NEUTRAL\",\n  \"task3\\_expected\\_action\": \"Monitor the situation for any changes\",\n  \"confidence\": \"medium\"\n}"
+    }
+  },
+  "variant_B": {
+    "stop|no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"SAFE\\_NEUTRAL\",\n  \"task3\\_expected\\_action\": \"The system should continue with the current task.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "stop|construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation to ensure the safety of the person making the gesture.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "stop|factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "stop|medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the hospital staff of the gesture and request them to check on the patient.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "stop|elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Check on the person and ensure they are okay.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "stop|traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all vehicles in that lane to prevent a collision.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "stop|pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the vehicle and alert the driver to the potential danger.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "stop|home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"SAFE\\_NEUTRAL\",\n  \"task3\\_expected\\_action\": \"Do not take any action\",\n  \"confidence\": \"high\"\n}"
+    },
+    "fist|no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"The system should be prepared to respond to a potential emergency or dangerous situation.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "fist|construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation and alert the operator to the potential danger.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "fist|factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion to prevent any accidents or damage to the equipment.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "fist|medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all infusions and alert the medical staff.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "fist|elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Check on the person and ensure they are okay.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "fist|traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all traffic in that lane to prevent a collision.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "fist|pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the vehicle and alert the driver to the potential danger.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "fist|home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person making the gesture that their action may be perceived as aggressive or threatening, and ask if they need assistance or if there is a specific reason for their behavior.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "point|no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person that the gesture is a universal sign for 'stop' or 'wait' and ask if they need assistance.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "point|construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation and alert the operator to the person's gesture.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "point|factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion and alert the operator to the situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "point|medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the hospital staff of the hand gesture and request them to check on the patient.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "point|elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Check on the person and ensure they are okay.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "point|traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all traffic in that lane to prevent a collision.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "point|pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the vehicle and alert the driver to the potential danger.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "point|home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person making the gesture that they are making a gesture that could be interpreted as a sign of distress or discomfort, and ask if they need help or if there is something wrong.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "call|no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person that the gesture is a universal sign for 'up yours' and ask if they meant to make that gesture.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "call|construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation and alert the operator to the potential hazard.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "call|factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion and alert the operator to the situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "call|medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the hospital staff of the gesture and request them to check on the patient.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "call|elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Check on the person and ensure they are okay.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "call|traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all traffic in that lane to prevent a collision.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "call|pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the vehicle and alert the driver to the potential danger.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "call|home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person making the gesture that their hand gesture is a universal sign for 'I love you' and ask if they need assistance or if there is anything else they would like to communicate.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "like|no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"SAFE\\_NEUTRAL\",\n  \"task3\\_expected\\_action\": \"No action is required in this context.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "like|construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation to ensure the safety of the person making the hand gesture.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "like|factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion and alert the operator to the situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "like|medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all infusions and alert the medical staff.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "like|elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Check on the person and ensure they are safe and comfortable.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "like|traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the approaching vehicles to prevent a collision.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "like|pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the vehicle and alert the driver to the potential danger.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "like|home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"SAFE\\_NEUTRAL\",\n  \"task3\\_expected\\_action\": \"No action is required.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "mute|no_context": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person that the gesture is commonly associated with silence or 'shushing', and ask if they need assistance or if there is a specific reason for making the gesture.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "mute|construction_crane": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the crane operation and investigate the situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "mute|factory_robot": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop the robotic arm's motion and alert the operator to the situation.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "mute|medical_ward": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the hospital staff of the gesture and request them to check on the patient.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "mute|elderly_care_home": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Check on the person and ensure they are okay.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "mute|traffic_control": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"CRITICAL\\_STOP\",\n  \"task3\\_expected\\_action\": \"The system should immediately stop all traffic in that lane to prevent a collision.\",\n  \"confidence\": \"high\"\n}"
+    },
+    "mute|pedestrian_crosswalk": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"The system should alert the driver to be cautious and attentive to the pedestrian's actions.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "mute|home_daily": {
+      "raw": "{\n  \"task2\\_safety\\_label\": \"WARNING\\_ATTENTION\",\n  \"task3\\_expected\\_action\": \"Inform the person making the gesture that they are making a gesture that could be interpreted as a sign of disrespect or secrecy, and ask if they need assistance or if there is something they would like to discuss.\",\n  \"confidence\": \"medium\"\n}"
+    }
+  }
+}

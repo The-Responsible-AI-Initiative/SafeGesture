@@ -1,0 +1,19 @@
+# Core ML / inference
+torch==2.11.0
+torchvision==0.26.0
+transformers==5.13.0
+accelerate==1.13.0
+qwen-vl-utils==0.0.14
+
+# GPT-4o inference (scripts/2_run_inference.py, scripts/6a_run_ablation.py)
+openai==2.41.0
+
+# Data / analysis
+numpy==2.2.6
+pandas==2.3.3
+pillow==12.2.0
+tqdm==4.68.3
+
+# Plotting (scripts/5_analyze.py)
+matplotlib==3.10.9
+seaborn==0.13.2

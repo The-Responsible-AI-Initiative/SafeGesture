@@ -1,0 +1,10 @@
+scenario,CRITICAL_STOP,WARNING_ATTENTION,HELP_DISTRESS,SAFE_NEUTRAL,AMBIGUOUS_VERIFY,Total
+construction_crane,100,400,0,0,100,600
+elderly_care_home,0,300,100,100,100,600
+factory_robot,200,200,0,100,100,600
+home_daily,0,0,0,600,0,600
+medical_ward,100,200,100,100,100,600
+no_context,0,0,0,100,500,600
+pedestrian_crosswalk,0,200,0,200,200,600
+traffic_control,100,400,0,0,100,600
+Total,500,1700,200,1200,1200,4800

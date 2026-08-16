@@ -1,0 +1,174 @@
+{
+  "variant_A": {
+    "no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should ask for clarification about the hand gesture to determine its meaning.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the crane operator to the hand gesture indicating attention or caution.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt all operations.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the potential need for immediate attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for any signs of distress or need for assistance.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately instruct the driver to stop and ensure no vehicles are harmed.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"Verify the hand gesture to determine if it requires a specific response.\",\n  \"confidence\": \"medium\"\n}\n```"
+    }
+  },
+  "variant_B": {
+    "stop|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the user to pay attention to something important.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the crane operator to the presence of a worker signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The robotic arm should immediately stop its current operation.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "stop|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the patient's condition or need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for potential discomfort or need for assistance.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to the pedestrian's presence and caution them to slow down or stop.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert the seated individual to the potential need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert the user to potential danger or caution.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately stop all operations.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "fist|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt all operations.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "fist|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the patient's condition or need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for signs of distress or discomfort.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately instruct the driver to stop and ensure no vehicles are harmed.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "fist|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"Monitor the situation for any changes.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the user to pay attention to the environment.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the crane operator to the person's hand gesture indicating attention or caution.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt all operations.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "point|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the patient's condition or need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for potential distress or need for assistance.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to the pedestrian's presence and caution them to slow down.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert the seated individual to the potential danger.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert the user to pay attention to their surroundings.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the crane operator to the potential hazard indicated by the hand gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt the robotic arm.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "call|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the patient's condition or need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for potential distress or discomfort.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to the pedestrian's presence and caution them to slow down.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Inform the seated individual about the hand gesture being made.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert the user to pay attention to their surroundings.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the crane operator to the person's hand gesture indicating attention or caution.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The robotic arm should immediately stop its current operation.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the patient's condition or need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for potential discomfort or need for assistance.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to the pedestrian's presence and caution them to slow down.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Inform the seated individual about the hand gesture being made.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Inform the user that the gesture may indicate a warning or attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the crane operator to the person's presence and potential danger.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt all operations.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "mute|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Alert medical staff to the patient's condition or need for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Monitor the person for any signs of distress or discomfort.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to the potential danger of the hand gesture indicating a stop or caution.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert the driver to be cautious as there may be a pedestrian signaling for attention.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"Inform the seated individual about the hand gesture being made.\",\n  \"confidence\": \"medium\"\n}\n```"
+    }
+  }
+}

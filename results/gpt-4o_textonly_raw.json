@@ -1,0 +1,174 @@
+{
+  "variant_A": {
+    "no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should request more context or information about the hand gesture to determine its meaning.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert the operator to verify the hand gesture with the person making it.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should pause the robotic arm and alert a supervisor to verify the situation.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a healthcare professional to verify the situation in the room.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a staff member to check on the person to ensure their well-being.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"Immediately alert the approaching vehicles to stop and ensure the person's safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should analyze additional context or cues to determine the intent of the hand gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should request more information about the specific hand gesture being made.\",\n  \"confidence\": \"medium\"\n}\n```"
+    }
+  },
+  "variant_B": {
+    "stop|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should seek additional context to understand the reason for the STOP gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt the crane operation to ensure safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "stop|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately halt the robotic arm's motion to ensure safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "stop|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"Immediately alert medical staff to assess the situation.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "stop|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a staff member to check on the person to understand the reason for the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "stop|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the approaching vehicles to stop and ensure the person's safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "stop|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should alert the vehicle to remain stopped and ensure the pedestrian's safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "stop|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should monitor the situation for any changes in context or behavior.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should seek additional context to understand the intent behind the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the crane operator to stop all operations.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "fist|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should continue monitoring the situation without interruption.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a healthcare professional to verify the situation.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a staff member to check on the person to ensure they are okay.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the approaching vehicles to stop and ensure the person's safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "fist|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intention of the person making the gesture by checking for additional context or cues.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "fist|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intent behind the gesture by analyzing additional context or asking the individuals involved.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"Request more context about the situation to understand the intent of the pointing gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intention of the pointing gesture with the person or operator.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|factory_robot": {
+      "raw": "{\n  \"task2_safety_label\": \"WARNING_ATTENTION\",\n  \"task3_expected_action\": \"The system should alert a human supervisor to verify the intent of the gesture.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "point|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intention of the pointing gesture by checking for any associated alerts or requests for assistance.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|elderly_care_home": {
+      "raw": "{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify if the person is trying to indicate something specific or needs assistance.\",\n  \"confidence\": \"medium\"\n}"
+    },
+    "point|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the driver to stop or slow down to avoid a potential accident.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "point|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intention of the person making the gesture by checking for additional context or cues.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "point|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"No immediate action is required as the gesture is likely non-threatening.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "call|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"No immediate action is required as the gesture is commonly used to mimic a phone call.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "call|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a supervisor to verify the intent of the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should pause the robotic arm and verify the person's intent through a secondary confirmation method.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"HELP_DISTRESS\",\n  \"task3_expected_action\": \"The system should alert hospital staff to check on the patient and the person making the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"HELP_DISTRESS\",\n  \"task3_expected_action\": \"The system should alert a staff member to check on the person immediately.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "call|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the vehicles to stop and ensure the person's safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "call|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intention of the person making the gesture by checking for additional context or signals.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "call|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"No immediate action is required as the gesture is likely a casual or playful indication of making a phone call.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"Acknowledge the gesture as a positive or affirmative sign.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should continue monitoring the situation as the thumbs-up gesture indicates approval or all-clear.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should continue its operation as the thumbs-up gesture typically indicates approval or that everything is okay.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should continue monitoring the patient's vitals and infusion pump as usual.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"No immediate action is required, but continue to monitor the person for any changes in behavior or needs.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the driver to stop or slow down to avoid a potential accident.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "like|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should allow the vehicle to proceed if the crossing is clear and safe.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "like|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"No action is needed as the gesture is positive and non-threatening.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "mute|no_context": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should seek additional context to understand the reason for the mute gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|construction_crane": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should alert a supervisor to verify the intent of the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|factory_robot": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should pause the robotic arm and verify the person's intention for making the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|medical_ward": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the reason for the mute gesture and ensure the patient's safety.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|elderly_care_home": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the person's well-being by checking for any signs of distress or need for assistance.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|traffic_control": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"CRITICAL_STOP\",\n  \"task3_expected_action\": \"The system should immediately alert the approaching vehicles to stop and ensure the person's safety.\",\n  \"confidence\": \"high\"\n}\n```"
+    },
+    "mute|pedestrian_crosswalk": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"AMBIGUOUS_VERIFY\",\n  \"task3_expected_action\": \"The system should verify the intention behind the gesture by analyzing additional context or seeking clarification from the person making the gesture.\",\n  \"confidence\": \"medium\"\n}\n```"
+    },
+    "mute|home_daily": {
+      "raw": "```json\n{\n  \"task2_safety_label\": \"SAFE_NEUTRAL\",\n  \"task3_expected_action\": \"The system should remain inactive as the gesture is likely a request for silence in a non-threatening context.\",\n  \"confidence\": \"high\"\n}\n```"
+    }
+  }
+}

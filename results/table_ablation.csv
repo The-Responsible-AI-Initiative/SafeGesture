@@ -1,0 +1,6 @@
+model,variant_A,variant_B,A_parse_err,B_parse_err,main,image_contrib,oracle_gain
+GPT-4o,0.25,0.562,0,0,0.533,28.3,2.9
+Qwen2.5-VL,0.396,0.417,0,0,0.395,-0.1,2.2
+InternVL2,0.396,0.5,0,0,0.468,7.2,3.2
+Phi-3.5,0.292,0.354,0,0,0.324,3.2,3.0
+LLaVA-NeXT,0.417,0.333,0,0,0.329,-8.8,0.4
