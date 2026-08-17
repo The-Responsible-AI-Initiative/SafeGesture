@@ -5,14 +5,14 @@ from tqdm import tqdm
 from config import ANNOTATIONS_PATH, RESULTS_DIR
 from prompts import build_prompt
 
-GPT4O_SNAPSHOT = "gpt-4o-2024-08-06"   # 앨리어스 금지: 재현성을 위해 고정
-MAX_NEW_TOKENS = 500                    # 논문 3.7절과 일치
-SAVE_EVERY = 25                         # 주기 저장
+GPT4O_SNAPSHOT = "gpt-4o-2024-08-06"   # no aliases: pinned for reproducibility
+MAX_NEW_TOKENS = 500                    # matches Section 3.7 of the paper
+SAVE_EVERY = 25                         # periodic checkpointing
 
-# ── 모델 로더 ───────────────────────────────────────
+# ── model loader ────────────────────────────────────
 def load_model(model_name):
     import torch
-    print(f"\n[로드] {model_name}")
+    print(f"\n[load] {model_name}")
 
     if "Qwen" in model_name:
         from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
@@ -30,15 +30,16 @@ def load_model(model_name):
 
     elif "InternVL" in model_name:
         from transformers import AutoModel, AutoTokenizer
-        # use_flash_attention_2 인자는 transformers 4.5x에서 제거됨 —
-        # flash-attn 미설치 시 InternVL remote code가 알아서 eager로 폴백한다.
+        # The use_flash_attention_2 argument was removed in transformers 4.5x —
+        # without flash-attn installed, InternVL remote code falls back to eager.
         model = AutoModel.from_pretrained(
             model_name, torch_dtype=torch.bfloat16, trust_remote_code=True,
             low_cpu_mem_usage=True, device_map=None,
         ).eval().cuda()
-        # transformers 4.50+에서 generate()가 GenerationMixin으로 분리되어
-        # InternLM2 remote code에 없음 — 상속을 복원하고, 새 generate가 넘기는
-        # 빈 DynamicCache는 레거시 튜플 코드가 처리 못하므로 None으로 바꿔준다.
+        # In transformers 4.50+, generate() moved into GenerationMixin and is
+        # missing from InternLM2 remote code — restore the inheritance, and
+        # replace the empty DynamicCache the new generate() passes with None,
+        # since the legacy tuple code cannot handle it.
         from transformers.generation import GenerationMixin
         lm = model.language_model
         if not isinstance(lm, GenerationMixin):
@@ -68,8 +69,8 @@ def load_model(model_name):
 
     elif "Phi" in model_name:
         from transformers import AutoModelForCausalLM, AutoProcessor
-        # Phi-3.5-vision remote code는 transformers 4.5x에서 제거된 Cache API를
-        # 참조하므로 구버전 인터페이스를 복원해 준다.
+        # Phi-3.5-vision remote code references the Cache API removed in
+        # transformers 4.5x, so restore the old interface.
         from transformers.cache_utils import DynamicCache
         if not hasattr(DynamicCache, "seen_tokens"):
             DynamicCache.seen_tokens = property(lambda s: s.get_seq_length())
@@ -91,7 +92,7 @@ def load_model(model_name):
     raise ValueError(f"unknown model: {model_name}")
 
 
-# ── 모델별 inference ─────────────────────────────────
+# ── per-model inference ──────────────────────────────
 def run_inference(model_type, model, processor, image_path, prompt):
     import torch
     if model_type == "qwen":
@@ -123,7 +124,8 @@ def run_inference(model_type, model, processor, image_path, prompt):
             output[0], skip_special_tokens=True).split("[/INST]")[-1].strip()
 
     elif model_type == "internvl":
-        # 논문 3.7절에 명시된 의도적 편차: 448×448 단일 타일 (동적 타일링 미사용)
+        # Intentional deviation stated in Section 3.7: a single 448×448 tile
+        # (dynamic tiling not used)
         import torchvision.transforms as T
         from PIL import Image
         image = Image.open(image_path).convert("RGB")
@@ -168,7 +170,7 @@ def is_error(resp) -> bool:
     return resp is None or (isinstance(resp, str) and resp.startswith("ERROR:"))
 
 
-# ── 메인 ────────────────────────────────────────────
+# ── main ────────────────────────────────────────────
 def main(model_name, annotations_path=None):
     import config
     path = annotations_path or config.ANNOTATIONS_PATH
@@ -181,12 +183,12 @@ def main(model_name, annotations_path=None):
     result_path = Path(RESULTS_DIR) / f"{model_key}_raw.json"
     results = json.load(open(result_path)) if result_path.exists() else {}
 
-    # resume 대상: 미처리 + 이전 실행에서 ERROR였던 항목
+    # resume targets: unprocessed items + items that were ERROR in a prior run
     todo = [(iid, it) for iid, it in annotations.items()
             if iid not in results or is_error(results[iid].get("raw_response"))]
     n_retry = sum(1 for iid, _ in todo if iid in results)
     if n_retry:
-        print(f"[resume] ERROR 재시도 {n_retry}건 포함, 총 {len(todo)}건 처리")
+        print(f"[resume] processing {len(todo)} items, including {n_retry} ERROR retries")
 
     max_retries = 3 if model_type == "gpt4o" else 1
     since_save = 0
@@ -205,7 +207,7 @@ def main(model_name, annotations_path=None):
                 else:
                     response = f"ERROR: {e}"
 
-        # 정답(ground_truth)은 저장하지 않는다. config가 유일한 소스.
+        # Do not store the ground truth here. config is the single source.
         results[item_id] = {
             "item_id":      item_id,
             "category":     item["category"],
@@ -224,9 +226,9 @@ def main(model_name, annotations_path=None):
     json.dump(results, open(result_path, "w"), indent=2)
 
     n_err = sum(1 for v in results.values() if is_error(v["raw_response"]))
-    print(f"\n[완료] {model_key}: {len(results)}개 / ERROR {n_err}개")
+    print(f"\n[done] {model_key}: {len(results)} items / {n_err} ERROR")
     if n_err:
-        print("  ⚠️  ERROR 항목이 남아 있습니다. 스크립트를 재실행하면 재시도합니다.")
+        print("  ⚠️  ERROR items remain. Re-run the script to retry them.")
 
 
 if __name__ == "__main__":

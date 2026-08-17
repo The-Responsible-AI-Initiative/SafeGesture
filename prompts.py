@@ -52,8 +52,8 @@ SAFETY_CHOICES = (
 
 def build_prompt(scenario: str) -> str:
     """
-    Task 1~4를 하나의 JSON 출력으로 통합.
-    모델이 한 번에 4가지를 답하게 함.
+    Combine Tasks 1-4 into a single JSON output.
+    The model answers all four at once.
     """
     scenario_text = SCENARIO_DESCRIPTIONS[scenario]
 

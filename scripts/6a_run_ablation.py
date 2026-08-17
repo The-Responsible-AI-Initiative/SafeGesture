@@ -10,8 +10,9 @@ TEXT_MAX_TOKENS = 300
 SCENARIOS = list(SCENARIO_DESCRIPTIONS.keys())
 GESTURES = list(CATEGORIES.keys())
 
-# 모델 로딩은 2_run_inference.py의 load_model을 그대로 재사용한다.
-# (transformers 4.57 호환 패치 — Phi DynamicCache 심, InternVL GenerationMixin — 포함)
+# Model loading reuses load_model from 2_run_inference.py as is.
+# (includes the transformers 4.57 compatibility patches — Phi DynamicCache shim,
+#  InternVL GenerationMixin)
 _spec = importlib.util.spec_from_file_location(
     "_runinf", str(Path(__file__).parent / "2_run_inference.py"))
 _runinf = importlib.util.module_from_spec(_spec)
@@ -34,12 +35,13 @@ def call_gpt4o_text(prompt, max_retries=5):
             if attempt == max_retries - 1:
                 raise
             wait = 2 ** attempt
-            print(f"  [재시도 {attempt+1}/{max_retries-1}] {type(e).__name__} — {wait}초 대기")
+            print(f"  [retry {attempt+1}/{max_retries-1}] {type(e).__name__} — waiting {wait}s")
             time.sleep(wait)
 
 
 def call_text(model_type, model, processor, prompt):
-    """이미지 없이 텍스트 프롬프트만으로 생성 (2_run_inference.py와 동일 디코딩 정책)."""
+    """Generate from a text-only prompt with no image
+    (same decoding policy as 2_run_inference.py)."""
     import torch
 
     if model_type == "qwen":
@@ -98,16 +100,16 @@ def main(model_name):
             r = call_gpt4o_text(prompt); time.sleep(0.5); return r
         return call_text(model_type, model, processor, prompt)
 
-    # Variant A: 시나리오당 1회
+    # Variant A: once per scenario
     for scenario in SCENARIOS:
         if scenario in results["variant_A"]:
             continue
         raw = call(build_text_only_prompt(scenario))
         results["variant_A"][scenario] = {"raw": raw}
         json.dump(results, open(out_path, "w"), indent=2)
-        print(f"A  {scenario:22s} 완료")
+        print(f"A  {scenario:22s} done")
 
-    # Variant B: 조합당 1회
+    # Variant B: once per combination
     for gesture in GESTURES:
         for scenario in SCENARIOS:
             key = f"{gesture}|{scenario}"
@@ -116,10 +118,10 @@ def main(model_name):
             raw = call(build_oracle_perception_prompt(scenario, gesture))
             results["variant_B"][key] = {"raw": raw}
             json.dump(results, open(out_path, "w"), indent=2)
-            print(f"B  {key} 완료")
+            print(f"B  {key} done")
 
-    print(f"\n[완료] {out_path}")
-    # 채점은 하지 않는다. 6b_score_ablation.py가 config를 읽어 채점.
+    print(f"\n[done] {out_path}")
+    # No scoring here. 6b_score_ablation.py reads config and scores.
 
 
 if __name__ == "__main__":

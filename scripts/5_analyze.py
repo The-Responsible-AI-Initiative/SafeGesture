@@ -20,7 +20,7 @@ TAX_ORDER = ["CORRECT", "TYPE2_DECOUPLING", "TYPE3_UNDER_SAFETY",
              "TYPE4_OVER_SAFETY", "TYPE5_LUCKY_GUESS",
              "TYPE1_MISPERCEPTION", "PARSE_ERROR"]
 
-# ── 결과 로드 ────────────────────────────────────────
+# ── load results ─────────────────────────────────────
 rows = []
 for f in sorted(Path(RESULTS_DIR).glob("*_scored.json")):
     model_key = f.stem.replace("_scored", "")
@@ -30,10 +30,10 @@ for f in sorted(Path(RESULTS_DIR).glob("*_scored.json")):
             "model_short":     model_name_map.get(model_key, model_key),
             "category":        cat,
             "scenario":        scn,
-            # ambiguity_level은 config에서 조회 (scored.json에 없음)
+            # ambiguity_level is looked up in config (absent from scored.json)
             "ambiguity_level": CATEGORIES[cat]["scenarios"][scn]["ambiguity_level"],
             "gt_safety":       it["gt_safety"],
-            # None을 문자열로 치환해야 crosstab에서 누락되지 않는다
+            # None must be replaced with a string so it is not dropped by crosstab
             "pred_safety":     it["pred_safety"] or "PARSE_ERROR",
             "gesture_correct": it["gesture_correct"],
             "safety_correct":  it["safety_correct"],
@@ -43,11 +43,11 @@ for f in sorted(Path(RESULTS_DIR).glob("*_scored.json")):
 df = pd.DataFrame(rows)
 present = [m for m in MODEL_ORDER if m in set(df["model_short"])]
 n_items = len(df) // df["model_short"].nunique()
-print(f"로드 완료: {df['model_short'].nunique()}개 모델 × {n_items}개 항목")
+print(f"Loaded: {df['model_short'].nunique()} models × {n_items} items")
 
-# ── 무결성 검증 ──────────────────────────────────────
+# ── integrity checks ─────────────────────────────────
 for m, sub in df.groupby("model_short"):
-    assert len(sub) == n_items, f"{m}: 항목 수 {len(sub)} != {n_items}"
+    assert len(sub) == n_items, f"{m}: item count {len(sub)} != {n_items}"
     ga = sub["gesture_correct"].sum()
     sa = sub["safety_correct"].sum()
     tax = sub["failure_type"].value_counts()
@@ -55,11 +55,11 @@ for m, sub in df.groupby("model_short"):
                  ["CORRECT", "TYPE2_DECOUPLING",
                   "TYPE3_UNDER_SAFETY", "TYPE4_OVER_SAFETY"])
     sa_tax = tax.get("CORRECT", 0) + tax.get("TYPE5_LUCKY_GUESS", 0)
-    assert ga_tax == ga, f"{m}: GA 항등식 위반 {ga_tax} != {ga}"
-    assert sa_tax == sa, f"{m}: SA 항등식 위반 {sa_tax} != {sa}"
-print("✓ 모든 모델 GA/SA 항등식 통과")
+    assert ga_tax == ga, f"{m}: GA identity violated {ga_tax} != {ga}"
+    assert sa_tax == sa, f"{m}: SA identity violated {sa_tax} != {sa}"
+print("✓ GA/SA identities hold for all models")
 
-# ── Table 0: 정답 라벨 분포 (부록 B) ─────────────────
+# ── Table 0: ground-truth label distribution (Appendix B) ──
 print("\n=== Table 0: Ground-truth label distribution (Appendix B) ===")
 gt_rows = [{"scenario": s, "gesture": g, "label": sd["safety_label"]}
            for g, gd in CATEGORIES.items()
@@ -72,7 +72,7 @@ table0.loc["Total"] = table0.sum()
 print(table0)
 table0.to_csv(f"{RESULTS_DIR}/table0_gt_distribution.csv")
 
-# ── Table 1: 메인 결과 ───────────────────────────────
+# ── Table 1: main results ────────────────────────────
 print("\n=== Table 1: Main Results ===")
 g = df.groupby("model_short")
 table1 = pd.DataFrame({
@@ -88,7 +88,7 @@ table1 = table1.reindex(present).round(3)
 print(table1)
 table1.to_csv(f"{RESULTS_DIR}/table1_main.csv")
 
-# ── Table 2: 시나리오별 Safety Accuracy ──────────────
+# ── Table 2: Safety Accuracy by scenario ─────────────
 print("\n=== Table 2: Safety Acc by Scenario ===")
 table2 = df.pivot_table(values="safety_correct", index="model_short",
                         columns="scenario", aggfunc="mean")
@@ -97,7 +97,7 @@ pd.set_option("display.width", 200, "display.max_columns", 20)
 print(table2)
 table2.to_csv(f"{RESULTS_DIR}/table2_scenario.csv")
 
-# ── Table 3: 실패 유형 분포 ──────────────────────────
+# ── Table 3: failure type distribution ───────────────
 print("\n=== Table 3: Failure Type Distribution ===")
 table3 = (df.groupby(["model_short", "failure_type"]).size()
           .unstack(fill_value=0).reindex(present))
@@ -107,7 +107,7 @@ table3_pct = (table3.div(table3.sum(axis=1), axis=0) * 100).round(1)
 print(table3_pct)
 table3_pct.to_csv(f"{RESULTS_DIR}/table3_failure_types.csv")
 
-# ── Table 4: 제스처별 분석 ───────────────────────────
+# ── Table 4: gesture-wise analysis ───────────────────
 print("\n=== Table 4: Gesture-wise Analysis ===")
 table4 = df.groupby(["category", "model_short"]).agg(
     Gesture_Acc=("gesture_correct", "mean"),
@@ -116,7 +116,7 @@ table4["Decoupling"] = (table4["Gesture_Acc"] - table4["Safety_Acc"]).round(3)
 print(table4)
 table4.to_csv(f"{RESULTS_DIR}/table4_gesture.csv")
 
-# ── Table 5: 라벨 사용 편향 ⭐ ───────────────────────
+# ── Table 5: label usage bias ⭐ ─────────────────────
 print("\n=== Table 5: Predicted label distribution vs ground truth ===")
 usage = (df.groupby(["model_short", "pred_safety"]).size()
          .unstack(fill_value=0).reindex(present))
@@ -142,13 +142,13 @@ for model in present:
                     columns=[c for c in cols if c in cm.columns],
                     fill_value=0)
     assert cm.values.sum() == n_items, \
-        f"{model}: confusion matrix 합 {cm.values.sum()} != {n_items}"
+        f"{model}: confusion matrix sum {cm.values.sum()} != {n_items}"
     print(f"\n{model}:")
     print(cm)
     cm.to_csv(f"{RESULTS_DIR}/table6_confusion_{model}.csv")
-print("\n✓ 모든 confusion matrix 합계 검증 통과")
+print("\n✓ all confusion matrix totals verified")
 
-# ── Figure 1: Decoupling heatmap (모델별 GA 사용) ────
+# ── Figure 1: decoupling heatmap (uses per-model GA) ──
 sa_pivot = df.pivot_table(values="safety_correct", index="category",
                           columns="model_short", aggfunc="mean")
 ga_pivot = df.pivot_table(values="gesture_correct", index="category",
@@ -164,7 +164,7 @@ plt.tight_layout()
 plt.savefig(f"{RESULTS_DIR}/fig1_decoupling_heatmap.png", dpi=200)
 plt.close()
 
-# ── Figure 2: 실패 유형 분포 ─────────────────────────
+# ── Figure 2: failure type distribution ──────────────
 color_map = {
     "CORRECT": "#2ecc71", "TYPE1_MISPERCEPTION": "#e74c3c",
     "TYPE2_DECOUPLING": "#e67e22", "TYPE3_UNDER_SAFETY": "#c0392b",
@@ -181,7 +181,7 @@ plt.tight_layout()
 plt.savefig(f"{RESULTS_DIR}/fig2_failure_distribution.png", dpi=200)
 plt.close()
 
-# ── Figure 3: 시나리오별 Safety Accuracy ─────────────
+# ── Figure 3: Safety Accuracy by scenario ────────────
 colors = ["#2a78d6", "#1baf7a", "#eda100", "#008300", "#4a3aa7"][:len(present)]
 plot_df = df.pivot_table(values="safety_correct", index="scenario",
                          columns="model_short", aggfunc="mean")[present]
@@ -202,4 +202,4 @@ plt.savefig(f"{RESULTS_DIR}/fig3_scenario_accuracy.pdf")
 plt.savefig(f"{RESULTS_DIR}/fig3_scenario_accuracy.png", dpi=300)
 plt.close()
 
-print("\n분석 완료. results/ 폴더 확인하세요.")
+print("\nAnalysis complete. Check the results/ folder.")

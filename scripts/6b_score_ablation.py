@@ -15,11 +15,11 @@ model_name_map = {
 
 
 def extract_label(raw: str) -> str | None:
-    """3_parse_outputs.py와 동일한 정확-매칭 정책."""
+    """Same exact-matching policy as 3_parse_outputs.py."""
     if not raw:
         return None
     cleaned = re.sub(r'```json|```', '', raw).strip()
-    cleaned = cleaned.replace('\\_', '_')  # LLaVA가 밑줄을 \_로 이스케이프함
+    cleaned = cleaned.replace('\\_', '_')  # LLaVA escapes underscores as \_
     m = re.search(r'"task2_safety_label"\s*:\s*"([^"]*)"', cleaned)
     if not m:
         return None
@@ -39,7 +39,7 @@ for f in sorted(Path(RESULTS_DIR).glob("*_textonly_raw.json")):
     a_ok = b_ok = total = a_err = b_err = 0
     for gesture, meta in CATEGORIES.items():
         for scenario, gt in meta["scenarios"].items():
-            gt_label = gt["safety_label"]      # 정답: config에서만
+            gt_label = gt["safety_label"]      # ground truth: from config only
             total += 1
 
             pa = extract_label(res["variant_A"].get(scenario, {}).get("raw"))
