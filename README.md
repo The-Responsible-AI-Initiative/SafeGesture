@@ -428,10 +428,12 @@ If you use SafeGesture in your research, please cite:
 
 ```bibtex
 @misc{kim2026safegesture,
-  title  = {SafeGesture: Evaluating Fine-Grained Hand Gesture Understanding in Vision-Language Models through Scenario-Conditioned Safety Interpretation},
-  author = {Kim, Taegang and Afroogh, Saleh and Jiao, Junfeng},
-  year   = {2026},
-  note   = {Preprint}
+  title         = {SafeGesture: Evaluating Fine-Grained Hand Gesture Understanding in Vision-Language Models through Scenario-Conditioned Safety Interpretation},
+  author        = {Kim, Taegang and Afroogh, Saleh and Jiao, Junfeng},
+  year          = {2026},
+  eprint        = {2608.16081},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV}
 }
 ```
 
