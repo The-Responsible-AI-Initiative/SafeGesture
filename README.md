@@ -247,7 +247,7 @@ In particular:
 * `config.py` defines gesture identities, scenario-conditioned safety labels, expected actions, and ambiguity levels.
 * `prompts.py` defines the evaluation prompts used by the benchmark pipeline.
 
-Therefore, researchers with access to the official HaGRID dataset can reconstruct the exact image subset and benchmark configuration used in the SafeGesture experiments.
+Therefore, researchers with access to official HaGRID data can reconstruct the exact SafeGesture image subset and benchmark configuration as described above.
 
 The original HaGRID image files remain subject to the HaGRID license and are not redistributed by SafeGesture.
 
@@ -349,7 +349,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Prepare the HaGRID data according to the instructions above and reconstruct the exact SafeGesture image subset using:
+Prepare the HaGRID data and reconstruct the exact SafeGesture image subset as described in [Data Preparation](#data-preparation).
 
 ```text
 data/selected_images.json
