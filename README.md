@@ -119,7 +119,7 @@ https://github.com/hukenovs/hagrid
 
 ### HaGRID License
 
-HaGRID is distributed under a variant of the Creative Commons Attribution-ShareAlike 4.0 International License.
+HaGRID has its own license terms — see [License](#license) below before downloading or redistributing HaGRID images.
 
 Users should review and comply with the dataset-specific license provided by the HaGRID authors:
 
@@ -453,7 +453,7 @@ https://github.com/hukenovs/hagrid/blob/master/license/en_us.pdf
 
 The SafeGesture code, scenario definitions, safety-label mappings, prompts, benchmark annotations, and evaluation resources are original components of this repository.
 
-At present, no separate reuse license is provided for these SafeGesture-specific materials. Public availability of the repository should therefore not be interpreted as granting additional reuse rights beyond those explicitly stated by the respective upstream licenses.
+At present, no separate reuse license is provided for these SafeGesture-specific materials. Making this repository public does not grant reuse rights beyond what the upstream licenses already permit.
 
 A dedicated license for the SafeGesture code and benchmark metadata may be added in a future repository update.
 
